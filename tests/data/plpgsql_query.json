@@ -1,87 +1,111 @@
-[
-  {
-    "PLpgSQL_function": {
-      "action": {
-        "PLpgSQL_stmt_block": {
+{
+  "functions": [
+    {
+      "function": {
+        "action": {
           "body": [
             {
               "PLpgSQL_stmt_execsql": {
                 "into": true,
                 "lineno": 5,
                 "sqlstmt": {
-                  "PLpgSQL_expr": {
-                    "parseMode": 0,
-                    "query": "SELECT details FROM t             WHERE col = input"
-                  }
+                  "query": "SELECT details FROM t             WHERE col = input",
+                  "target_param": -1
                 },
-                "target": {
-                  "PLpgSQL_row": {
-                    "fields": [
-                      {
-                        "name": "result",
-                        "varno": 2
-                      }
-                    ],
-                    "lineno": 5,
-                    "refname": "(unnamed row)"
-                  }
-                }
+                "stmtid": 1,
+                "target_dno": 3
               }
             },
             {
               "PLpgSQL_stmt_return": {
-                "lineno": 6
+                "lineno": 6,
+                "retvarno": 2,
+                "stmtid": 2
               }
             }
           ],
-          "lineno": 4
-        }
+          "initvarnos": [
+            2
+          ],
+          "lineno": 4,
+          "stmtid": 3
+        },
+        "datums": [
+          {
+            "PLpgSQL_var": {
+              "datatype": {
+                "atttypmod": -1,
+                "ttype": "PLPGSQL_TTYPE_SCALAR",
+                "typlen": 4,
+                "typname": "int4",
+                "typoid": 23,
+                "typtype": "b"
+              },
+              "promise": "PLPGSQL_PROMISE_NONE",
+              "refname": "input"
+            }
+          },
+          {
+            "PLpgSQL_var": {
+              "datatype": {
+                "atttypmod": -1,
+                "ttype": "PLPGSQL_TTYPE_SCALAR",
+                "typlen": 1,
+                "typname": "bool",
+                "typoid": 16,
+                "typtype": "b"
+              },
+              "dno": 1,
+              "promise": "PLPGSQL_PROMISE_NONE",
+              "refname": "found"
+            }
+          },
+          {
+            "PLpgSQL_var": {
+              "datatype": {
+                "atttypmod": -1,
+                "ttype": "PLPGSQL_TTYPE_SCALAR",
+                "typlen": -1,
+                "typname": "jsonb",
+                "typoid": 3802,
+                "typtype": "b"
+              },
+              "dno": 2,
+              "lineno": 3,
+              "promise": "PLPGSQL_PROMISE_NONE",
+              "refname": "result"
+            }
+          },
+          {
+            "PLpgSQL_row": {
+              "dno": 3,
+              "fields": [
+                {
+                  "name": "result",
+                  "varno": 2
+                }
+              ],
+              "lineno": 5,
+              "refname": "(unnamed row)"
+            }
+          }
+        ],
+        "fn_argvarnos": [
+          0
+        ],
+        "fn_is_trigger": "PLPGSQL_NOT_TRIGGER",
+        "fn_prokind": "f",
+        "fn_rettype": 3802,
+        "fn_rettyplen": -1,
+        "fn_signature": "plpgsql_function",
+        "found_varno": 1,
+        "nstatements": 3,
+        "out_param_varno": -1,
+        "resolve_option": "PLPGSQL_RESOLVE_ERROR"
       },
-      "datums": [
-        {
-          "PLpgSQL_var": {
-            "datatype": {
-              "PLpgSQL_type": {
-                "typname": "int4"
-              }
-            },
-            "refname": "input"
-          }
-        },
-        {
-          "PLpgSQL_var": {
-            "datatype": {
-              "PLpgSQL_type": {
-                "typname": "bool"
-              }
-            },
-            "refname": "found"
-          }
-        },
-        {
-          "PLpgSQL_var": {
-            "datatype": {
-              "PLpgSQL_type": {
-                "typname": "jsonb"
-              }
-            },
-            "lineno": 3,
-            "refname": "result"
-          }
-        },
-        {
-          "PLpgSQL_row": {
-            "fields": [
-              {
-                "name": "result",
-                "varno": 2
-              }
-            ],
-            "lineno": 5,
-            "refname": "(unnamed row)"
-          }
-        }
-      ]
+      "stmt_len": 266,
+      "stmt_location": 9
     }
-  }
-]
+  ],
+  "version": 180006
+}

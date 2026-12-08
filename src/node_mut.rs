@@ -368,7 +368,7 @@ impl NodeMut {
                 NodeMut::DoStmt(n) => Ok(NodeEnum::DoStmt(n.as_ref().ok_or(err)?.clone())),
                 NodeMut::RenameStmt(n) => Ok(NodeEnum::RenameStmt(Box::new(n.as_ref().ok_or(err)?.clone()))),
                 NodeMut::RuleStmt(n) => Ok(NodeEnum::RuleStmt(Box::new(n.as_ref().ok_or(err)?.clone()))),
-                NodeMut::NotifyStmt(n) => Ok(NodeEnum::NotifyStmt(n.as_ref().ok_or(err)?.clone())),
+                NodeMut::NotifyStmt(n) => Ok(NodeEnum::NotifyStmt(Box::new(n.as_ref().ok_or(err)?.clone()))),
                 NodeMut::ListenStmt(n) => Ok(NodeEnum::ListenStmt(n.as_ref().ok_or(err)?.clone())),
                 NodeMut::UnlistenStmt(n) => Ok(NodeEnum::UnlistenStmt(n.as_ref().ok_or(err)?.clone())),
                 NodeMut::TransactionStmt(n) => Ok(NodeEnum::TransactionStmt(n.as_ref().ok_or(err)?.clone())),

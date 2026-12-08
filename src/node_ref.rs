@@ -367,7 +367,7 @@ impl<'a> NodeRef<'a> {
             NodeRef::DoStmt(n) => NodeEnum::DoStmt((*n).clone()),
             NodeRef::RenameStmt(n) => NodeEnum::RenameStmt(Box::new((*n).clone())),
             NodeRef::RuleStmt(n) => NodeEnum::RuleStmt(Box::new((*n).clone())),
-            NodeRef::NotifyStmt(n) => NodeEnum::NotifyStmt((*n).clone()),
+            NodeRef::NotifyStmt(n) => NodeEnum::NotifyStmt(Box::new((*n).clone())),
             NodeRef::ListenStmt(n) => NodeEnum::ListenStmt((*n).clone()),
             NodeRef::UnlistenStmt(n) => NodeEnum::UnlistenStmt((*n).clone()),
             NodeRef::TransactionStmt(n) => NodeEnum::TransactionStmt((*n).clone()),

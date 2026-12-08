@@ -1,22 +1,23 @@
-[
-  {
-    "PLpgSQL_function": {
-      "action": {
-        "PLpgSQL_stmt_block": {
+{
+  "functions": [
+    {
+      "function": {
+        "action": {
           "body": [
             {
               "PLpgSQL_stmt_if": {
                 "cond": {
-                  "PLpgSQL_expr": {
-                    "parseMode": 2,
-                    "query": "v_version IS NULL"
-                  }
+                  "parseMode": 2,
+                  "query": "v_version IS NULL",
+                  "target_param": -1
                 },
                 "lineno": 3,
+                "stmtid": 2,
                 "then_body": [
                   {
                     "PLpgSQL_stmt_return": {
-                      "lineno": 4
+                      "lineno": 4,
+                      "stmtid": 1
                     }
                   }
                 ]
@@ -25,50 +26,84 @@
             {
               "PLpgSQL_stmt_return": {
                 "expr": {
-                  "PLpgSQL_expr": {
-                    "parseMode": 2,
-                    "query": "v_name || '/' || v_version"
-                  }
+                  "parseMode": 2,
+                  "query": "v_name || '/' || v_version",
+                  "target_param": -1
                 },
-                "lineno": 6
+                "lineno": 6,
+                "retvarno": -1,
+                "stmtid": 3
               }
             }
           ],
-          "lineno": 2
-        }
+          "lineno": 2,
+          "stmtid": 4
+        },
+        "datums": [
+          {
+            "PLpgSQL_var": {
+              "datatype": {
+                "atttypmod": -1,
+                "collation": 100,
+                "ttype": "PLPGSQL_TTYPE_SCALAR",
+                "typlen": -1,
+                "typname": "varchar",
+                "typoid": 1043,
+                "typtype": "b"
+              },
+              "promise": "PLPGSQL_PROMISE_NONE",
+              "refname": "v_name"
+            }
+          },
+          {
+            "PLpgSQL_var": {
+              "datatype": {
+                "atttypmod": -1,
+                "collation": 100,
+                "ttype": "PLPGSQL_TTYPE_SCALAR",
+                "typlen": -1,
+                "typname": "varchar",
+                "typoid": 1043,
+                "typtype": "b"
+              },
+              "dno": 1,
+              "promise": "PLPGSQL_PROMISE_NONE",
+              "refname": "v_version"
+            }
+          },
+          {
+            "PLpgSQL_var": {
+              "datatype": {
+                "atttypmod": -1,
+                "ttype": "PLPGSQL_TTYPE_SCALAR",
+                "typlen": 1,
+                "typname": "bool",
+                "typoid": 16,
+                "typtype": "b"
+              },
+              "dno": 2,
+              "promise": "PLPGSQL_PROMISE_NONE",
+              "refname": "found"
+            }
+          }
+        ],
+        "fn_argvarnos": [
+          0,
+          1
+        ],
+        "fn_is_trigger": "PLPGSQL_NOT_TRIGGER",
+        "fn_prokind": "f",
+        "fn_rettype": 1043,
+        "fn_rettyplen": -1,
+        "fn_signature": "plpgsql_function",
+        "found_varno": 2,
+        "nstatements": 4,
+        "out_param_varno": -1,
+        "resolve_option": "PLPGSQL_RESOLVE_ERROR"
       },
-      "datums": [
-        {
-          "PLpgSQL_var": {
-            "datatype": {
-              "PLpgSQL_type": {
-                "typname": "varchar"
-              }
-            },
-            "refname": "v_name"
-          }
-        },
-        {
-          "PLpgSQL_var": {
-            "datatype": {
-              "PLpgSQL_type": {
-                "typname": "varchar"
-              }
-            },
-            "refname": "v_version"
-          }
-        },
-        {
-          "PLpgSQL_var": {
-            "datatype": {
-              "PLpgSQL_type": {
-                "typname": "bool"
-              }
-            },
-            "refname": "found"
-          }
-        }
-      ]
+      "stmt_len": 297,
+      "stmt_location": 9
     }
-  }
-]
+  ],
+  "version": 180006
+}

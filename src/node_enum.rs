@@ -1311,7 +1311,7 @@ impl NodeEnum {
             NodeEnum::DoStmt(n) => NodeMut::DoStmt(n as *mut _),
             NodeEnum::RenameStmt(n) => NodeMut::RenameStmt(&mut **n as *mut _),
             NodeEnum::RuleStmt(n) => NodeMut::RuleStmt(&mut **n as *mut _),
-            NodeEnum::NotifyStmt(n) => NodeMut::NotifyStmt(n as *mut _),
+            NodeEnum::NotifyStmt(n) => NodeMut::NotifyStmt(&mut **n as *mut _),
             NodeEnum::ListenStmt(n) => NodeMut::ListenStmt(n as *mut _),
             NodeEnum::UnlistenStmt(n) => NodeMut::UnlistenStmt(n as *mut _),
             NodeEnum::TransactionStmt(n) => NodeMut::TransactionStmt(n as *mut _),
