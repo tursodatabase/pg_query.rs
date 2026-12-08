@@ -30,6 +30,23 @@ assert_eq!(result.tables(), vec!["contacts"]);
 assert!(matches!(result.protobuf.nodes()[0].0, NodeRef::SelectStmt(_)));
 ```
 
+### Parsing a PL/pgSQL function
+
+```rust
+use pg_query::protobuf::p_lpg_sql_stmt::Node;
+
+let result = pg_query::parse_plpgsql_protobuf(
+    "CREATE FUNCTION add_one(i integer) RETURNS integer LANGUAGE plpgsql AS $$
+    BEGIN
+        RETURN i + 1;
+    END;
+    $$;",
+).unwrap();
+let function = result.functions[0].function.as_ref().unwrap();
+let body = &function.action.as_ref().unwrap().body;
+assert!(matches!(body[0].node, Some(Node::StmtReturn(_))));
+```
+
 ### Normalizing a query
 
 ```rust

@@ -292,6 +292,52 @@ pub fn parse_plpgsql(stmt: &str) -> Result<serde_json::Value> {
     structure
 }
 
+/// Parses the PL/pgSQL functions in the given statements, and returns their parse trees as
+/// Protobuf messages.
+///
+/// The result has one entry for each `CREATE FUNCTION`, `CREATE PROCEDURE` or `DO` statement in
+/// the input, with the location of the statement. An entry has no `function` if its statement is
+/// written in another language. The SQL statements and expressions in a function body are kept
+/// as text in `PLpgSqlExpr::query`. To parse one, give it to [`parse`] with its `parse_mode`.
+///
+/// # Example
+///
+/// ```rust
+/// use pg_query::protobuf::p_lpg_sql_stmt::Node;
+///
+/// let result = pg_query::parse_plpgsql_protobuf(
+///     "CREATE FUNCTION add_one(i integer) RETURNS integer LANGUAGE plpgsql AS $$
+///     BEGIN
+///         RETURN i + 1;
+///     END;
+///     $$;",
+/// )
+/// .unwrap();
+/// let function = result.functions[0].function.as_ref().unwrap();
+/// let body = &function.action.as_ref().unwrap().body;
+/// let expr = match &body[0].node {
+///     Some(Node::StmtReturn(stmt)) => stmt.expr.as_ref().unwrap(),
+///     _ => panic!("expected a RETURN statement"),
+/// };
+/// assert_eq!(expr.query, "i + 1");
+///
+/// let expr = pg_query::parse(&expr.query, expr.parse_mode).unwrap();
+/// assert_eq!(expr.protobuf.stmts.len(), 1);
+/// ```
+pub fn parse_plpgsql_protobuf(stmt: &str) -> Result<protobuf::PLpgSqlParseResult> {
+    let input = CString::new(stmt)?;
+    let result = unsafe { pg_query_parse_plpgsql_protobuf(input.as_ptr()) };
+    let parse_result = if !result.error.is_null() {
+        let message = unsafe { CStr::from_ptr((*result.error).message) }.to_string_lossy().to_string();
+        Err(Error::Parse(message))
+    } else {
+        let data = unsafe { std::slice::from_raw_parts(result.parse_tree.data as *const u8, result.parse_tree.len as usize) };
+        protobuf::PLpgSqlParseResult::decode(data).map_err(Error::Decode)
+    };
+    unsafe { pg_query_free_plpgsql_protobuf_parse_result(result) };
+    parse_result
+}
+
 /// Split a well-formed query into separate statements.
 ///
 /// # Example
