@@ -46,6 +46,28 @@ fn it_can_parse_a_query_function() {
 }
 
 #[test]
+fn it_can_parse_a_trigger_function() {
+    let result = pg_query::parse_plpgsql(
+        "
+        CREATE FUNCTION set_updated_at() RETURNS trigger LANGUAGE plpgsql AS $$
+        BEGIN
+            IF TG_OP = 'DELETE' THEN
+                RETURN OLD;
+            END IF;
+            NEW.updated_at := now();
+            RETURN NEW;
+        END;
+        $$;
+        ",
+    );
+    assert!(result.is_ok());
+    let result = result.unwrap();
+    let expected = include_str!("data/plpgsql_trigger.json");
+    let actual = serde_json::to_string_pretty(&result).unwrap();
+    pretty_assertions::assert_eq!(expected.trim(), actual.trim());
+}
+
+#[test]
 fn it_will_error_on_invalid_input() {
     let result = pg_query::parse_plpgsql("CREATE RANDOM ix_test ON contacts.person;");
     assert!(result.is_err());

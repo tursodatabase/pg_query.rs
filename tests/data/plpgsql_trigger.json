@@ -1,0 +1,261 @@
+{
+  "functions": [
+    {
+      "function": {
+        "action": {
+          "body": [
+            {
+              "PLpgSQL_stmt_if": {
+                "cond": {
+                  "parseMode": 2,
+                  "query": "TG_OP = 'DELETE'",
+                  "target_param": -1
+                },
+                "lineno": 3,
+                "stmtid": 2,
+                "then_body": [
+                  {
+                    "PLpgSQL_stmt_return": {
+                      "lineno": 4,
+                      "retvarno": 1,
+                      "stmtid": 1
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "PLpgSQL_stmt_assign": {
+                "expr": {
+                  "parseMode": 4,
+                  "query": "NEW.updated_at := now()",
+                  "target_param": -1
+                },
+                "lineno": 6,
+                "stmtid": 3,
+                "varno": 13
+              }
+            },
+            {
+              "PLpgSQL_stmt_return": {
+                "lineno": 7,
+                "stmtid": 4
+              }
+            }
+          ],
+          "lineno": 2,
+          "stmtid": 5
+        },
+        "datums": [
+          {
+            "PLpgSQL_rec": {
+              "firstfield": 13,
+              "rectypeid": 2249,
+              "refname": "new"
+            }
+          },
+          {
+            "PLpgSQL_rec": {
+              "dno": 1,
+              "firstfield": -1,
+              "rectypeid": 2249,
+              "refname": "old"
+            }
+          },
+          {
+            "PLpgSQL_var": {
+              "datatype": {
+                "atttypmod": -1,
+                "collation": 950,
+                "ttype": "PLPGSQL_TTYPE_SCALAR",
+                "typlen": 64,
+                "typname": "name",
+                "typoid": 19,
+                "typtype": "b"
+              },
+              "dno": 2,
+              "promise": "PLPGSQL_PROMISE_TG_NAME",
+              "refname": "tg_name"
+            }
+          },
+          {
+            "PLpgSQL_var": {
+              "datatype": {
+                "atttypmod": -1,
+                "collation": 100,
+                "ttype": "PLPGSQL_TTYPE_SCALAR",
+                "typlen": -1,
+                "typname": "text",
+                "typoid": 25,
+                "typtype": "b"
+              },
+              "dno": 3,
+              "promise": "PLPGSQL_PROMISE_TG_WHEN",
+              "refname": "tg_when"
+            }
+          },
+          {
+            "PLpgSQL_var": {
+              "datatype": {
+                "atttypmod": -1,
+                "collation": 100,
+                "ttype": "PLPGSQL_TTYPE_SCALAR",
+                "typlen": -1,
+                "typname": "text",
+                "typoid": 25,
+                "typtype": "b"
+              },
+              "dno": 4,
+              "promise": "PLPGSQL_PROMISE_TG_LEVEL",
+              "refname": "tg_level"
+            }
+          },
+          {
+            "PLpgSQL_var": {
+              "datatype": {
+                "atttypmod": -1,
+                "collation": 100,
+                "ttype": "PLPGSQL_TTYPE_SCALAR",
+                "typlen": -1,
+                "typname": "text",
+                "typoid": 25,
+                "typtype": "b"
+              },
+              "dno": 5,
+              "promise": "PLPGSQL_PROMISE_TG_OP",
+              "refname": "tg_op"
+            }
+          },
+          {
+            "PLpgSQL_var": {
+              "datatype": {
+                "atttypmod": -1,
+                "ttype": "PLPGSQL_TTYPE_SCALAR",
+                "typlen": 4,
+                "typname": "oid",
+                "typoid": 26,
+                "typtype": "b"
+              },
+              "dno": 6,
+              "promise": "PLPGSQL_PROMISE_TG_RELID",
+              "refname": "tg_relid"
+            }
+          },
+          {
+            "PLpgSQL_var": {
+              "datatype": {
+                "atttypmod": -1,
+                "collation": 950,
+                "ttype": "PLPGSQL_TTYPE_SCALAR",
+                "typlen": 64,
+                "typname": "name",
+                "typoid": 19,
+                "typtype": "b"
+              },
+              "dno": 7,
+              "promise": "PLPGSQL_PROMISE_TG_TABLE_NAME",
+              "refname": "tg_relname"
+            }
+          },
+          {
+            "PLpgSQL_var": {
+              "datatype": {
+                "atttypmod": -1,
+                "collation": 950,
+                "ttype": "PLPGSQL_TTYPE_SCALAR",
+                "typlen": 64,
+                "typname": "name",
+                "typoid": 19,
+                "typtype": "b"
+              },
+              "dno": 8,
+              "promise": "PLPGSQL_PROMISE_TG_TABLE_NAME",
+              "refname": "tg_table_name"
+            }
+          },
+          {
+            "PLpgSQL_var": {
+              "datatype": {
+                "atttypmod": -1,
+                "collation": 950,
+                "ttype": "PLPGSQL_TTYPE_SCALAR",
+                "typlen": 64,
+                "typname": "name",
+                "typoid": 19,
+                "typtype": "b"
+              },
+              "dno": 9,
+              "promise": "PLPGSQL_PROMISE_TG_TABLE_SCHEMA",
+              "refname": "tg_table_schema"
+            }
+          },
+          {
+            "PLpgSQL_var": {
+              "datatype": {
+                "atttypmod": -1,
+                "ttype": "PLPGSQL_TTYPE_SCALAR",
+                "typlen": 4,
+                "typname": "int4",
+                "typoid": 23,
+                "typtype": "b"
+              },
+              "dno": 10,
+              "promise": "PLPGSQL_PROMISE_TG_NARGS",
+              "refname": "tg_nargs"
+            }
+          },
+          {
+            "PLpgSQL_var": {
+              "datatype": {
+                "atttypmod": -1,
+                "collation": 100,
+                "ttype": "PLPGSQL_TTYPE_SCALAR",
+                "typlen": -1,
+                "typname": "_text",
+                "typoid": 1009,
+                "typtype": "b"
+              },
+              "dno": 11,
+              "promise": "PLPGSQL_PROMISE_TG_ARGV",
+              "refname": "tg_argv"
+            }
+          },
+          {
+            "PLpgSQL_var": {
+              "datatype": {
+                "atttypmod": -1,
+                "ttype": "PLPGSQL_TTYPE_SCALAR",
+                "typlen": 1,
+                "typname": "bool",
+                "typoid": 16,
+                "typtype": "b"
+              },
+              "dno": 12,
+              "promise": "PLPGSQL_PROMISE_NONE",
+              "refname": "found"
+            }
+          },
+          {
+            "PLpgSQL_recfield": {
+              "dno": 13,
+              "fieldname": "updated_at",
+              "nextfield": -1
+            }
+          }
+        ],
+        "fn_is_trigger": "PLPGSQL_DML_TRIGGER",
+        "fn_prokind": "f",
+        "fn_retistuple": true,
+        "fn_signature": "plpgsql_function",
+        "found_varno": 12,
+        "nstatements": 5,
+        "old_varno": 1,
+        "out_param_varno": -1,
+        "resolve_option": "PLPGSQL_RESOLVE_ERROR"
+      },
+      "stmt_len": 255,
+      "stmt_location": 9
+    }
+  ],
+  "version": 180006
+}
